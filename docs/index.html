@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GUT* — Guided Uncertainty Trees</title>
+<meta name="description" content="GUT* uses failed connections to guide high-dimensional motion planning. Explore tri-ellipsoidal sampling, compare ten planners and watch manipulation experiments.">
+<meta name="theme-color" content="#09182b">
+<link rel="icon" href="assets/images/mark.svg">
+<link rel="stylesheet" href="assets/css/site.css">
+<script defer src="assets/js/data.js"></script>
+<script defer src="assets/js/domain.js"></script>
+<script defer src="assets/js/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main" data-zh="跳至正文">Skip to content</a>
+<svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+<symbol id="pdf" viewBox="0 0 24 24"><path d="M14 2H5.5A1.5 1.5 0 0 0 4 3.5v17A1.5 1.5 0 0 0 5.5 22h13a1.5 1.5 0 0 0 1.5-1.5V8Z M14 2v6h6M8 12h8m-8 4h6"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.65Q6 2 8.3 3.4l12 7.3q2 1.3 0 2.6l-12 7.3Q6 22 6 19.35Z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14M16 5v14"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V4h5M16 4h5v5M3 15v5h5m8 0h5v-5"/></symbol>
+<symbol id="language" viewBox="0 0 24 24"><path d="M2 5h12m-6-3v3m3.7 0C11 10 7 15 2.5 17m2-9c.7 2.5 3.2 5.2 6.2 7M12 22l5-13 5 13m-8.5-4h7"/></symbol>
+<symbol id="code" viewBox="0 0 24 24"><path d="M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18"/></symbol>
+<symbol id="data" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></symbol>
+<symbol id="copyIcon" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16a2 2 0 0 1-1-2V5c0-1 .9-2 2-2h9c1 0 2 1 2 2"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
+</svg>
+<header><div class="wrap top">
+<a class="brand" href="#overview" aria-label="GUT*"><img src="assets/images/mark.svg" alt="" width="43" height="37">GUT<sup>∗</sup></a>
+<nav id="links" aria-label="Navigation">
+<a href="#method" data-zh="方法">Method</a><a href="#results" data-zh="基准测试">Benchmarks</a><a href="#robots" data-zh="机器人实验">Robots</a><a href="#video" data-zh="视频">Video</a><a href="#paper" data-zh="论文">Paper</a>
+</nav>
+<div class="tools"><button id="lang" aria-label="切换到中文"><svg><use href="#language"/></svg><span data-zh="EN">中文</span></button>
+<a class="btn small" href="data/GUT-reference.zip" id="source" download><svg><use href="#code"/></svg><span data-zh="代码">Code</span></a>
+<button id="burger" aria-controls="links" aria-expanded="false" aria-label="Menu"><svg><use href="#menu"/></svg></button></div>
+</div></header>
+<main id="main">
+<section class="hero" id="overview">
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="wrap intro">
+<div class="lead">
+<h1>GUT<sup>∗</sup></h1>
+<p class="subtitle">Guided Uncertainty Trees</p>
+<p class="dek" data-zh="当两棵搜索树尝试连接却遇到障碍物时，GUT* 利用这次碰撞的信息，引导下一批采样去寻找狭窄通道。">When two search trees fail to connect, GUT* uses the collision to guide the next batch of samples toward a narrow passage.</p>
+<div class="actions">
+<a href="paper/GUT.pdf" target="_blank" rel="noopener" class="btn primary"><svg><use href="#pdf"/></svg><span data-zh="论文 PDF">Paper PDF</span></a>
+<a href="#video" class="btn"><svg><use href="#play"/></svg><span data-zh="观看视频">Watch video</span></a>
+<a href="#results" class="btn"><svg><use href="#data"/></svg><span data-zh="数据">Data</span></a>
+</div>
+</div>
+<div class="showcase" aria-label="GUT* recordings">
+<div class="screen" id="feature">
+<video muted playsinline loop preload="metadata" poster="assets/images/shelf-gut.jpg" src="assets/videos/shelf-gut.mp4" id="heroVideo"></video>
+<div class="shade"></div>
+<div class="player"><button class="round" id="playHero" aria-label="Play"><svg><use href="#play"/></svg></button>
+<div class="scene-caption" aria-live="polite"><b id="heroTitle">Industrial shelf</b><span id="heroSub">DARKO · 8D</span></div>
+<button id="enlarge" aria-label="Fullscreen"><svg><use href="#expand"/></svg></button></div>
+<div class="elapsed"></div>
+</div>
+<div id="thumbs" class="thumbs" role="group" aria-label="Recordings"></div>
+</div>
+</div>
+</section>
+<section class="block" id="method">
+<div class="wrap method">
+<div class="explain">
+<div class="label" data-zh="方法">Method</div>
+<h2 data-zh="连接失败后，下一步在哪里采样？">Where should the trees try next?</h2>
+<p id="narrative"></p>
+<div class="steps" role="group" aria-label="Planning stages">
+<button data-step="0" data-zh="连接失败">Failed edge</button><button data-step="1" data-zh="构建三椭球域">Build domain</button><button data-step="2" data-zh="优化路径">Refine path</button>
+</div>
+<div class="slider"><label for="uncertainty"><span data-zh="局部不确定性">Local uncertainty</span> <i>U</i></label><output for="uncertainty" id="uval">0.60</output><input type="range" min="0" max="1" step=".01" value=".60" id="uncertainty"></div>
+</div>
+<figure class="map"><svg id="domain" role="img" aria-label="Tri-ellipsoidal sampling diagram" viewBox="0 0 640 338"></svg>
+<figcaption id="keys"></figcaption></figure>
+</div>
+<div class="wrap">
+<details id="theory"><summary data-zh="查看公式与论文原图">Equations and manuscript figures</summary>
+<div class="theory">
+<div><h3 data-zh="如何确定采样范围">Sizing the domain</h3>
+<p data-zh="GUT* 用核密度估计比较无碰撞样本与碰撞样本的局部密度。两类的概率越接近，二元熵 U 越高。对于固定的信标对，连接椭球的初始长轴随 U 增长。">GUT* estimates the local densities of free and colliding samples. When the two classes are equally likely, their binary entropy U reaches its maximum. For a fixed beacon pair, higher entropy lengthens the initial link ellipse.</p>
+<p class="formula">γ = (cₗ + c<sub>g</sub>) / (c<sub>s</sub> + cₗ + c<sub>g</sub>)<br>d<sub>link</sub> = (1 + γU) cₗ</p>
+<p data-zh="三个距离分别从起点到第一信标、两个信标之间、第二信标到目标。前向与反向椭球的长轴分别为 cₛ + d 和 c𝗀 + d。示意图展示固定信标对的首次构建。">The three distances run from the start to the first beacon, between the beacons, and from the second beacon to the goal. The outer ellipses have major axes cₛ + d<sub>link</sub> and c<sub>g</sub> + d<sub>link</sub>. The illustration uses a fixed pair for the initial construction.</p></div>
+<div><h3 data-zh="优先采样与路径优化">Prioritization and refinement</h3>
+<p data-zh="区域权重与局部熵和已标记样本比例的乘积成正比。连接椭球中的样本及可能连接两棵树的样本会被标记。基准测试中，30% 的采样保持全局均匀分布。">Each region receives weight in proportion to its entropy times the fraction of marked samples. These include samples in the link ellipsoid and potential connections identified by the reverse search. The benchmarks reserve 30% of samples for uniform exploration.</p>
+<p data-zh="找到首条可行路径后，GUT* 根据路径弯折、已验证的边、区域不确定性、累计代价的 30% 和 70% 位置或随机选择，生成新的信标对。">Once a feasible path exists, five rules select new beacon pairs. They use sharp turns, validated edges, regional uncertainty, the 30% and 70% cost positions, or random selection.</p>
+</div></div><div class="figs" id="figs"></div>
+</details>
+</div>
+</section>
+<section class="block tinted" id="results"><div class="wrap">
+<div class="label" data-zh="实验结果">Experiments</div>
+<h2 data-zh="运动规划基准测试">Planning benchmarks</h2>
+<p class="bodycopy" data-zh="在 4 至 32 维的 16 个基准测试中，GUT* 的首次求解时间中位数均为十种规划器中最低。相较每项测试中最快的基线，平均缩短了 38.91%。">Across 16 cases in 4 to 32 dimensions, GUT* had the lowest median time to a first path among ten planners. The average reduction was 38.91% relative to the fastest baseline in each case.</p>
+<div class="options">
+<label><span data-zh="场景">Scene</span><select id="scene"></select></label>
+<div id="dims" class="seg" role="group" aria-label="Dimensions"></div>
+<a class="textlink" id="csv" href="data/benchmarks.csv" download><svg><use href="#data"/></svg><span data-zh="下载 CSV">Download CSV</span></a></div>
+<div class="visuals">
+<figure class="plot"><video controls playsinline muted loop preload="none" id="sceneVideo"></video><figcaption id="plotLabel"></figcaption></figure>
+<div class="chart">
+<div class="chart-top"><h3 data-zh="规划器对比">Planner comparison</h3><select id="metric" aria-label="Metric"></select></div>
+<div id="bars"></div>
+<p class="fine" id="basis"></p>
+</div>
+</div>
+<details id="fullTable"><summary data-zh="展开完整数据表">All metrics for this case</summary>
+<div class="tablewrap"><table id="rankings"></table></div><p class="fine" id="warning"></p></details>
+</div></section>
+<section class="block" id="robots"><div class="wrap">
+<div class="label" data-zh="机器人实验">Robot experiments</div><h2 data-zh="狭小空间中的操作">Manipulation in tight spaces</h2>
+<div class="options"><div class="seg" id="tasks" role="group" aria-label="Robot task"></div>
+<button class="btn dark" id="sync"></button></div>
+<p class="bodycopy" id="taskText"></p><div id="trio"></div>
+<div class="under"><p class="fine" data-zh="每种规划器、每个任务各 30 次。成功率指在时限内找到无碰撞路径的比例，不计执行时间。代价为配置空间路径长度。">30 trials per planner and task. Success means finding a collision-free plan within the time limit. Execution time is excluded. Cost measures path length in configuration space.</p>
+<a class="textlink" download href="data/robots.csv"><svg><use href="#data"/></svg><span data-zh="下载 CSV">Download CSV</span></a></div>
+</div></section>
+<section class="block cinema" id="video"><div class="wrap">
+<div><div class="label" data-zh="补充视频">Supplementary video</div>
+<h2 data-zh="GUT* 实验回放">GUT* in motion</h2>
+<p data-zh="观看两项 DARKO 真机实验、Adam 双臂仿真、四种二维搜索过程及三个 OpenRAVE 任务。部分片段已加速。">Watch DARKO at work, Adam handling a pan, four 2D searches and three OpenRAVE tasks. Selected clips are sped up for this overview.</p>
+<a class="btn" href="assets/videos/GUT-overview.mp4" download><svg><use href="#play"/></svg><span data-zh="下载视频">Download video</span></a></div>
+<video id="film" playsinline controls preload="none" poster="assets/images/overview.jpg" src="assets/videos/GUT-overview.mp4"></video>
+</div></section>
+<section class="block" id="paper"><div class="wrap paper">
+<a class="cover" href="paper/GUT.pdf" target="_blank" rel="noopener"><img src="assets/images/cover.webp" loading="lazy" width="720" height="932" alt="GUT* manuscript, first page"></a>
+<div><div class="label" data-zh="研究手稿">Research manuscript</div>
+<h2>GUT*: High-Dimensional Motion Planning via Tri-Ellipsoidal Domains and Uncertainty Sampling</h2>
+<p class="authors">Liding Zhang, Rui Xue, Zhenshan Bing, Fan Wu, Qinglei Hu, Jian Huang, Zhonghua Miao, Fuchun Sun, Alois Knoll</p>
+<div class="actions"><a href="paper/GUT.pdf" target="_blank" rel="noopener" class="btn dark"><svg><use href="#pdf"/></svg><span data-zh="阅读论文">Read paper</span></a>
+<button class="btn light" id="citation" aria-expanded="false" aria-controls="bib"><svg><use href="#code"/></svg>BibTeX</button></div>
+<div id="bib" hidden><pre id="citationText"></pre><div class="actions"><button id="copy" class="textlink"><svg><use href="#copyIcon"/></svg><span data-zh="复制引用">Copy citation</span></button><a href="paper/GUT.bib" download class="textlink" data-zh="下载 .bib">Download .bib</a></div></div>
+</div></div></section>
+</main>
+<footer><div class="wrap"><a class="brand" href="#overview"><img src="assets/images/mark.svg" alt="" width="41" height="36">GUT<sup>∗</sup></a><span>Guided Uncertainty Trees</span><a href="#overview" data-zh="回到顶部">Back to top</a></div></footer>
+<dialog id="lightbox"><form method="dialog"><button class="round" aria-label="Close"><svg><use href="#close"/></svg></button></form><div id="media"></div></dialog>
+</body></html>
