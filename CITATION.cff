@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "Please cite the GUT* research manuscript when using the accompanying materials."
+title: "GUT* numerical examples and supplementary materials"
+type: software
+authors:
+  - family-names: Zhang
+    given-names: Liding
+  - family-names: Xue
+    given-names: Rui
+  - family-names: Bing
+    given-names: Zhenshan
+  - family-names: Wu
+    given-names: Fan
+  - family-names: Hu
+    given-names: Qinglei
+  - family-names: Huang
+    given-names: Jian
+  - family-names: Miao
+    given-names: Zhonghua
+  - family-names: Sun
+    given-names: Fuchun
+  - family-names: Knoll
+    given-names: Alois
+preferred-citation:
+  type: unpublished
+  title: "GUT*: High-Dimensional Motion Planning via Tri-Ellipsoidal Domains and Uncertainty Sampling"
+  year: 2026
+  authors:
+    - {family-names: Zhang, given-names: Liding}
+    - {family-names: Xue, given-names: Rui}
+    - {family-names: Bing, given-names: Zhenshan}
+    - {family-names: Wu, given-names: Fan}
+    - {family-names: Hu, given-names: Qinglei}
+    - {family-names: Huang, given-names: Jian}
+    - {family-names: Miao, given-names: Zhonghua}
+    - {family-names: Sun, given-names: Fuchun}
+    - {family-names: Knoll, given-names: Alois}
+

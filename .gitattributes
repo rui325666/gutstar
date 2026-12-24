@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.csv -text
+*.mp4 binary
+*.gif binary
+*.png binary
+*.jpg binary
+*.webp binary
+*.pdf binary
+*.zip binary
+
