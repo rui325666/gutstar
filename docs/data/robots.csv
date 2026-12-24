@@ -1,0 +1,10 @@
+scene,dimensions,budget_s,planner,trials,success_pct,median_path_cost
+KS,8,1,GUT*,30,96.67,8.2421
+KS,8,1,FIT*,30,86.67,10.0917
+KS,8,1,EIT*,30,83.33,11.6277
+ILS,8,2,GUT*,30,96.67,17.4511
+ILS,8,2,FIT*,30,76.67,25.6709
+ILS,8,2,EIT*,30,70,27.5923
+KP,31,8,GUT*,30,93.33,27.8637
+KP,31,8,FIT*,30,70,41.9697
+KP,31,8,EIT*,30,53.33,47.2337
