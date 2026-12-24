@@ -1,0 +1,15 @@
+{
+  "source": "GUT* manuscript, Experimental Evaluation",
+  "description": "Reported values only. These settings are not an executable benchmark scene.",
+  "runs_per_planner_and_case": 100,
+  "geometric_dimensions": [4, 8, 16, 32],
+  "rgg_constant": 1.001,
+  "rewire_factor": 1.2,
+  "geometric_collision_check_resolution": 5e-7,
+  "uniform_sample_fraction": 0.3,
+  "ratio_rule_cost_fractions": [0.3, 0.7],
+  "maximum_reverse_ancestors": 2,
+  "batch_size_range_gut": [1, 199],
+  "robot_collision_check_resolution": 0.0005,
+  "robot_trials_per_planner_and_task": 30
+}
