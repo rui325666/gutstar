@@ -7,10 +7,10 @@
 <meta name="description" content="GUT* uses failed connections to guide high-dimensional motion planning. Explore tri-ellipsoidal sampling, compare ten planners and watch manipulation experiments.">
 <meta name="theme-color" content="#09182b">
 <link rel="icon" href="assets/images/mark.svg">
-<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/site.css?rev=interactive-5">
 <script defer src="assets/js/data.js"></script>
-<script defer src="assets/js/domain.js"></script>
-<script defer src="assets/js/site.js"></script>
+<script defer src="assets/js/domain.js?rev=interactive-5"></script>
+<script defer src="assets/js/site.js?rev=interactive-5"></script>
 </head>
 <body>
 <a class="skip" href="#main" data-zh="跳至正文">Skip to content</a>
@@ -63,20 +63,94 @@
 </div>
 </section>
 <section class="block" id="method">
-<div class="wrap method">
-<div class="explain">
+<div class="wrap">
+<div class="method-film">
+<div class="method-head">
 <div class="label" data-zh="方法">Method</div>
-<h2 data-zh="连接失败后，下一步在哪里采样？">Where should the trees try next?</h2>
-<p id="narrative"></p>
+<h2 data-zh="连接失败后，&lt;br&gt;下一步在哪里采样？">Where should the trees try next?</h2>
+</div>
+<div class="method-chapters" role="group" id="methodChapters">
+<button data-start="0" aria-controls="methodVideo" aria-pressed="true">
+<span class="chapter-time">0:00</span>
+<span><strong data-zh="EGS 采样域">Estimated GuILD sets (EGS)</strong>
+<span data-zh="两棵树连接受阻后，三个椭圆引导搜索绕过中央障碍物。">After a blocked connection, three ellipses guide the search around the obstacle.</span></span></button>
+<button data-start="11" aria-controls="methodVideo" aria-pressed="false">
+<span class="chapter-time">0:11</span>
+<span><strong data-zh="偏置采样">Biased sampling</strong>
+<span data-zh="右图在不确定性较高的区域增加采样，找到了穿过狭缝的路径。">The planner on the right samples uncertain regions more often and finds a path through the gap.</span></span></button>
+</div>
+<figure class="method-media">
+<div class="method-player" id="methodPlayer">
+<video id="methodVideo" width="1920" height="1080" playsinline muted preload="metadata" controls></video>
+<div class="method-controls">
+<button id="methodPlay" type="button" aria-controls="methodVideo"></button>
+<input type="range" min="0" max="22" step="0.05" value="0" id="methodSeek">
+<span id="methodTime">0:00 / 0:22</span>
+<button id="methodExpand" type="button"><svg aria-hidden="true"><use href="#expand"/></svg></button>
+</div>
+</div>
+<figcaption><span data-zh="图中用时均为单次求解结果。">Times shown are for individual runs.</span>
+<a id="methodDownload" class="textlink" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span data-zh="下载视频">Download video</span></a>
+</figcaption>
+</figure>
+</div>
+<details id="interactive"><summary data-zh="交互示意图">Interactive diagram</summary>
+<div class="cmp-tools">
+<div class="cmp-switch" role="group" id="cmpModes" aria-label="Interactive views">
+<button type="button" aria-controls="gutGuide" aria-pressed="false" id="cmpGuide" data-zh="GUT* 原理">GUT* method</button>
+<button type="button" aria-controls="comparison" aria-pressed="true" id="cmpExplain" data-zh="EIT* 与 GUT* 对比">EIT* vs. GUT*</button>
+<button type="button" aria-controls="comparison" aria-pressed="false" id="cmpRecord" data-zh="原片对照">Original footage</button>
+</div>
+<span id="cmpNote"></span>
+</div>
+<div id="gutGuide" hidden>
+<div class="method">
+<div class="explain">
+<div id="searchPhase"></div><p id="narrative" aria-live="polite"></p>
 <div class="steps" role="group" aria-label="Planning stages">
-<button data-step="0" data-zh="连接失败">Failed edge</button><button data-step="1" data-zh="构建三椭球域">Build domain</button><button data-step="2" data-zh="优化路径">Refine path</button>
+<button data-step="0" data-zh="搜索与检测">Search and check</button><button data-step="1" data-zh="构建三椭球域">Build domain</button><button data-step="2" data-zh="优化路径">Refine path</button>
 </div>
 <div class="slider"><label for="uncertainty"><span data-zh="局部不确定性">Local uncertainty</span> <i>U</i></label><output for="uncertainty" id="uval">0.60</output><input type="range" min="0" max="1" step=".01" value=".60" id="uncertainty"></div>
+<div class="trace-player">
+<button type="button" id="toggleSearch" aria-controls="domain"></button>
+<input type="range" min="0" max="21000" step="10" value="0" id="searchTime">
+<span id="searchClock">0:00 / 0:21</span>
+<button type="button" id="searchReplay" aria-controls="domain"></button></div>
 </div>
-<figure class="map"><svg id="domain" role="img" aria-label="Tri-ellipsoidal sampling diagram" viewBox="0 0 640 338"></svg>
+<figure class="map"><svg id="domain" role="img" aria-label="Tri-ellipsoidal sampling diagram" viewBox="0 0 716 383"></svg>
 <figcaption id="keys"></figcaption></figure>
 </div>
-<div class="wrap">
+</div>
+<section id="comparison">
+<div id="compareBody">
+<div class="cmp-cards">
+<div><strong>EIT*</strong><span id="eitStatus"></span></div>
+<div><strong>GUT*</strong><span id="gutStatus"></span></div>
+</div>
+<div id="cmpStage">
+<div id="cmpDrawings">
+<svg role="img" aria-label="EIT*" viewBox="0 0 716 383" id="eitDrawing"></svg>
+<svg role="img" aria-label="GUT*" viewBox="0 0 716 383" id="gutDrawing"></svg>
+</div>
+<video id="cmpFilm" hidden playsinline muted preload="none" width="912" height="448"></video>
+</div>
+<div class="cmp-controls">
+<button type="button" id="cmpToggle" aria-controls="cmpStage"></button>
+<input type="range" min="0" max="21000" step="10" value="0" id="cmpTime">
+<span id="cmpClock">0:00 / 0:21</span>
+<button type="button" id="cmpSpeed">1×</button>
+<button type="button" id="cmpFull"><svg aria-hidden="true"><use href="#expand"/></svg></button>
+</div>
+<div id="cmpCaption" aria-live="polite"></div>
+<div class="cmp-bottom">
+<div class="cmp-marks" id="cmpJumps">
+<button id="cmpFirst"></button><button id="cmpMiddle"></button><button id="cmpLast"></button>
+</div>
+<a id="cmpPaper" class="textlink" target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1177/02783649211069572" data-zh="EIT* 论文 ↗">EIT* paper ↗</a>
+</div>
+</div>
+</section>
+</details>
 <details id="theory"><summary data-zh="查看公式与论文原图">Equations and manuscript figures</summary>
 <div class="theory">
 <div><h3 data-zh="如何确定采样范围">Sizing the domain</h3>

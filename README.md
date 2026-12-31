@@ -4,7 +4,7 @@
 </p>
 
 <p align="center">
-  <a href="visualization/README.md"><img src="figures/readme/project.svg" alt="Offline demo"></a>
+  <a href="https://rui325666.github.io/gutstar/"><img src="figures/readme/project.svg" alt="Project website"></a>
   <a href="#experiments"><img src="figures/readme/results.svg" alt="Benchmarks"></a>
   <a href="experiments/robots/README.md"><img src="figures/readme/recordings.svg" alt="Robot videos"></a>
   <a href="docs/paper/GUT.pdf"><img src="figures/readme/paper.svg" alt="Paper PDF"></a>
@@ -13,6 +13,7 @@
 <p align="center">
   <a href="#how-it-works"><img width="900" src="figures/readme/ted.gif" alt="Two trees fail to connect through a wall. Three sampling ellipsoids expand near a gap, and the planner finds and shortens a path."></a><br>
   <em>One planning cycle, illustrated. A failed connection guides the next batch of samples.</em><br>
+  <a href="https://rui325666.github.io/gutstar/#interactive">EIT* vs. GUT*</a> · <a href="https://rui325666.github.io/gutstar/?lang=zh#interactive">中文交互演示</a><br>
   <a href="visualization/README.md">Interactive walkthrough</a> · <a href="visualization/README.zh-CN.md">中文讲解</a> · <a href="docs/assets/videos/GUT-overview.mp4">Watch the experiments</a>
 </p>
 
@@ -52,8 +53,8 @@ Run `./build/gutstar_example` with a single-configuration generator or `.\build\
 
 ### Explore a query in the browser
 
-1. Open [docs/index.html](docs/index.html) from the extracted folder and choose **Method**.
-2. Select **Failed edge** to see where the trees tried to connect.
+1. Open [docs/index.html](docs/index.html) from the extracted folder and choose **Method**. Watch the [22-second video](docs/assets/videos/GUT-method-en.mp4) or jump to **Biased sampling** at 0:11.
+2. Expand **Interactive diagram**, switch to **GUT\* method** and select **Search and check**. The reverse tree reaches Start before the forward search checks the proposed route. A red cross marks the failed check, followed by two beacons.
 3. Choose **Build domain** and move **Local uncertainty** from 0.2 to 0.8. The beacons stay fixed while the three ellipsoids expand.
 4. Select **Refine path** to compare the first feasible path with a shorter one.
 

@@ -57,3 +57,163 @@ html[lang=zh] h2{font-size:clamp(2rem,3.2vw,3rem);line-height:1.28}html[lang=zh]
 #sync{margin:6px 0 0;min-height:41px}#trio{grid-template-columns:1fr;gap:30px}#trio video{aspect-ratio:16/9}#trio[data-task="KP"] video{aspect-ratio:1.1}#trio figure{display:grid;grid-template-columns:max-content auto;gap:17px;align-items:center}#trio h3{margin:0}#trio video{grid-column:1/-1}.stats{display:flex;justify-content:flex-end;gap:15px}.stats b{font-size:1.18rem}.stats small{font-size:.83rem}.paper{grid-template-columns:1fr}.cover{display:none}.paper h2{font-size:1.82rem}footer span{display:none}.under .fine{margin-top:0}.textlink{font-size:.91rem}#bib{padding:16px}}
 @media(max-width:390px){.lead .btn{font-size:.84rem;padding-inline:10px}.lead .actions{gap:6px}.lead .btn:last-child svg{display:none}.steps{gap:8px;font-size:.82rem}.tools{gap:8px}.stats{gap:10px}.stats small{font-size:.8rem}#trio h3{font-size:1.3rem}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
+
+/* Method film and chapter controls */
+.method-film{display:grid;grid-template-columns:minmax(0, .74fr) minmax(0, 1.4fr);grid-template-areas:"heading film" "chapters film";gap:24px 4.5%;align-items:center}
+.method-head{grid-area:heading;align-self:end}
+.method-head h2{font-size:clamp(2.2rem,3.35vw,3.15rem)}
+html[lang=zh] .method-head h2{font-size:clamp(1.95rem,2.7vw,2.55rem);text-wrap:balance}
+.method-chapters{grid-area:chapters;align-self:start;display:grid;gap:6px}
+.method-chapters button{display:grid;align-items:start;grid-template-columns:auto 1fr;gap:15px;text-align:left;padding:13px 15px 14px;border-radius:0 10px 10px 0;border-left:3px solid var(--line);font-size:.95rem;line-height:1.5;color:var(--quiet)}
+.method-chapters strong{display:block;color:var(--ink);font-size:1.07rem;line-height:1.35;margin-bottom:4px}
+.method-chapters button:hover{background:var(--pale)}
+.method-chapters button[aria-pressed=true]{border-color:#09a288;background:#ebf9f6}
+.method-chapters button[aria-pressed=true] strong,.chapter-time{color:var(--deep)}
+.chapter-time{font-weight:600;line-height:1.55;font-variant-numeric:tabular-nums}
+.method-media{grid-area:film;min-width:0}
+.method-player{overflow:hidden;background:var(--navy);color:#fff;border-radius:14px;box-shadow:0 0 0 1px var(--line),0 10px 26px #0f2c450d}
+.method-player video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;cursor:pointer}
+.method-controls{display:flex;align-items:center;gap:12px;padding:2px 9px}
+.method-controls button{display:grid;place-items:center;flex:none;width:42px;height:42px;color:white;border-radius:50%}
+.method-controls button:hover{color:var(--teal)}
+.method-controls input{min-width:0;flex:1;margin:0;height:26px;accent-color:var(--teal);cursor:pointer}
+#methodTime{font-size:.85rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.method-player:fullscreen{display:flex;flex-direction:column;border-radius:0}
+.method-player:fullscreen video{flex:1;min-height:0}
+.method-media figcaption{display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap;justify-content:space-between;margin-top:12px;color:var(--quiet);font-size:.88rem}
+.method-media .textlink{font-size:inherit;gap:5px}
+#interactive .method{padding:10px 0 28px}
+#interactive+#theory{margin-top:0;border-top:0}
+@media(max-width:950px){
+  .method-film{grid-template-columns:minmax(0,1fr);grid-template-areas:"heading" "film" "chapters";gap:23px}
+  .method-chapters{grid-template-columns:1fr 1fr;gap:14px}
+}
+@media(max-width:630px){
+  .method-chapters{grid-template-columns:1fr;gap:6px}
+  .method-chapters button{padding:10px 12px;gap:12px}
+  .method-controls{gap:7px;padding:1px 2px}
+  .method-media figcaption{font-size:.8rem}
+  .method-player{border-radius:9px}
+  #methodTime{font-size:.77rem}
+}
+
+/* Keep the intrinsic recording size from widening the page on mobile. */
+#trio figure,#trio video,.cinema video{min-width:0}
+@media(max-width:600px){#trio figure{grid-template-columns:max-content minmax(0,1fr)}}
+
+/* Search timeline. The diagram and the narration share one playhead. */
+#interactive .method{grid-template-columns:minmax(0,.78fr) minmax(0,1.35fr);gap:4%}
+#interactive .map{align-self:center}
+#domain{overflow:hidden;font-family:var(--sans)}
+#interactive #narrative{margin:8px 0 0;line-height:1.6;min-height:6.4em}
+html[lang=zh] #interactive #narrative{min-height:4.8em}
+#searchPhase{color:var(--ink);font-weight:650;font-size:1.32rem;letter-spacing:-.02em}
+#interactive .steps{gap:clamp(10px,1.25vw,21px);margin-top:16px}
+#interactive .steps button{white-space:normal;line-height:1.35;text-align:left}
+#interactive .slider{margin-top:21px}
+.trace-player{display:flex;gap:12px;align-items:center;margin-top:22px}
+#toggleSearch{display:grid;place-items:center;flex:0 0 37px;height:37px;border-radius:50%;background:var(--deep);color:#fff}
+#toggleSearch:hover{background:#005e50}
+#toggleSearch svg{width:17px;height:17px}
+#searchTime{flex:1;min-width:40px;width:100%;margin:0;accent-color:var(--deep);cursor:pointer}
+#searchClock{font-size:.84rem;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--quiet)}
+#searchReplay{white-space:nowrap;font-size:.88rem;font-weight:600;color:var(--deep);padding:7px 0}
+#searchReplay:hover{text-decoration:underline}
+#interactive #keys{font-size:.9rem;gap:8px 21px;margin-top:14px;min-height:1.55em}
+#keys span:before{width:19px;height:3px;border-radius:2px}
+#keys [hidden]{display:none}
+@media(max-width:980px){
+  #interactive .method{grid-template-columns:1fr;gap:20px}
+  #interactive .map{grid-row:1;max-width:760px;margin:auto;width:100%}
+  #interactive #narrative,html[lang=zh] #interactive #narrative{min-height:4.8em}
+  #interactive .steps{gap:16px;margin-top:8px}
+  .trace-player{margin-top:12px}
+}
+@media(max-width:580px){
+  #interactive .steps{gap:8px;justify-content:space-between}
+  #interactive .steps button{font-size:clamp(.78rem,3.55vw,.9rem)}
+  #interactive #keys{font-size:.8rem;gap:7px 12px;min-height:47px;align-content:center}
+  #interactive #keys span{gap:5px}
+  #interactive #keys span:before{width:13px}
+  #domain text{font-size:26px}
+  #interactive #narrative{font-size:.96rem;min-height:8em}
+  html[lang=zh] #interactive #narrative{min-height:4.8em}
+  .trace-player{gap:8px}
+  #searchClock{font-size:.78rem}
+  #searchReplay{font-size:.81rem}
+}
+
+/* Side-by-side EIT* experiment and matched teaching animation. */
+
+#compareBody{padding:10px 0 34px}
+.cmp-tools,.cmp-cards>div,.cmp-controls,.cmp-switch,.cmp-bottom,.cmp-marks{display:flex;align-items:center}
+.cmp-tools,.cmp-bottom{justify-content:space-between;flex-wrap:wrap;gap:12px}
+.cmp-tools{margin-bottom:20px}
+.cmp-switch{gap:4px;padding:4px;background:var(--pale);border-radius:24px}
+.cmp-switch button{font-size:.92rem;font-weight:600;padding:7px 17px;border-radius:22px;color:var(--quiet)}
+.cmp-switch [aria-pressed=true]{color:white;background:var(--deep)}
+#cmpNote,#cmpPaper{font-size:.88rem;color:var(--quiet)}
+.cmp-cards,#cmpDrawings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.75%}
+.cmp-cards>div{justify-content:space-between;background:#eff4fa;color:#22486c;border-top:3px solid #306fa8;border-radius:10px 10px 0 0;padding:10px 18px;gap:9px}
+.cmp-cards>div+div{background:#e8f7f3;color:#056757;border-color:#04947c}
+.cmp-cards strong{font:600 1.48rem Georgia,serif}
+.cmp-cards span{font-size:.95rem;font-weight:600;text-align:right}
+#cmpStage{background:white}
+#cmpDrawings svg{width:100%;height:auto;fill:black;stroke:none;display:block;font-family:var(--sans);border-inline:1px solid #e6ecf1}
+#cmpFilm{display:block;width:100%;height:auto;aspect-ratio:912/448;object-fit:contain;cursor:pointer}
+.cmp-controls{padding:4px 10px;gap:15px;background:#0b192c;color:white;border-radius:0 0 10px 10px}
+.cmp-controls button{display:grid;place-items:center;min-height:38px;min-width:38px;font-size:.94rem;font-weight:600}
+.cmp-controls button:hover{color:var(--teal)}
+#cmpTime{accent-color:var(--teal);flex:1;min-width:10px;cursor:pointer;margin:0}
+#cmpClock{font-size:.9rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+#cmpCaption{margin:18px 0 14px;min-height:3em;font-size:1.03rem;color:var(--ink);line-height:1.6}
+.cmp-marks{gap:8px 18px;flex-wrap:wrap}
+.cmp-marks button{color:var(--deep);font-size:.93rem;font-weight:600;padding:4px 0;text-align:left}
+.cmp-marks button:hover,#cmpPaper:hover{text-decoration:underline}
+#compareBody:fullscreen{overflow:auto;background:white;padding:2vh 4%;display:flex;flex-direction:column;justify-content:center}
+#compareBody:fullscreen .cmp-tools,#compareBody:fullscreen .cmp-bottom{display:none}
+#compareBody:fullscreen #cmpStage{max-height:68vh;overflow:hidden}
+#compareBody:fullscreen #cmpDrawings svg,#compareBody:fullscreen #cmpFilm{max-height:68vh}
+@media(max-width:700px){
+  .cmp-cards>div{flex-direction:column;align-items:stretch;gap:3px;padding:8px 10px}
+  .cmp-cards strong{font-size:1.25rem}
+  .cmp-cards span{font-size:.79rem;line-height:1.35;text-align:left}
+  .cmp-controls{gap:6px;padding:2px 3px}
+  .cmp-controls button{min-width:34px}
+  #cmpClock{font-size:.75rem}
+  #cmpCaption{font-size:.94rem;margin:14px 0 10px}
+  #cmpNote,.cmp-marks button{font-size:.82rem}
+  .cmp-tools{margin-bottom:12px}
+  #cmpDrawings svg text{font-size:30px}
+  .cmp-marks{gap:6px 12px}
+  .cmp-switch button{padding:6px 12px;font-size:.86rem}
+}
+
+/* One entry point for the guide, the paired replay and the source footage. */
+#interactive .cmp-tools{margin:6px 0 18px}
+#interactive .cmp-switch button{white-space:nowrap;line-height:1.55}
+#interactive #compareBody{padding-top:0}
+#interactive #compareBody:fullscreen{padding-top:2vh;justify-content:safe center}
+body.overlay{overflow:hidden}
+#interactive #compareBody.expanded{position:fixed;inset:0;z-index:50;padding:12px 3%;background:white;overflow:auto;display:flex;flex-direction:column;justify-content:safe center}
+#compareBody.expanded .cmp-bottom{display:none}
+#compareBody.expanded #cmpDrawings svg,#compareBody.expanded video{max-height:68vh}
+@media(min-width:981px) and (max-height:850px){
+  #interactive #cmpCaption{margin:12px 0;min-height:0}
+  #interactive .cmp-tools{margin-bottom:12px}
+}
+@media(max-width:700px){
+  #interactive .cmp-tools{gap:9px;margin:2px 0 12px}
+  #interactive .cmp-switch{justify-content:space-between;width:100%;gap:2px;padding:3px}
+  #interactive .cmp-switch button{flex:1 1 auto;padding:8px 6px;font-size:clamp(.76rem,3.55vw,.9rem)}
+  #interactive #cmpNote{font-size:.82rem}
+}
+@media(max-width:365px){
+  #interactive .cmp-switch button{font-size:.73rem;padding:8px 2px}
+}
+@media(max-height:500px){
+  #compareBody:is(.expanded,:fullscreen) .cmp-cards>div{padding:3px 10px}
+  #compareBody:is(.expanded,:fullscreen) .cmp-cards strong{font-size:1.04rem}
+  #compareBody:is(.expanded,:fullscreen) #cmpCaption{font-size:.84rem;margin:6px 0}
+  #compareBody:is(.expanded,:fullscreen) #cmpDrawings svg,#compareBody:is(.expanded,:fullscreen) video{max-height:55vh}
+}
